@@ -10,7 +10,7 @@
 <meta property="og:image" content="assets/app-icon.png">
 <link rel="preload" as="image" href="assets/poster-land.webp">
 <title>第七病房</title>
-<!--APK-UPDATE-MANIFEST {"versionCode": 19, "versionName": "1.1.8", "apkUrl": "https://muse.ai/files/1478441122025658/1521552793233045/d42suz0xqj4vokm9k9xp5lme/diqibingfang-v1.1.8.apk", "fallbackUrl": "https://muse.ai/s/shou-ji-duan-kong-bu-you-xi-xef6xsxaxhpojtg/bNVzvKTUfqwtklYN--UfdM7BThpg18tSwy39tLnh1Sk/assets/diqibingfang.apk", "notes": "第七病房 v1.1.8：更新源切到 GitHub——以后新版 APK 放 GitHub Releases，游戏优先查仓库 raw 的 version.json 自动更新，不再怕 48 小时直链过期（旧地址保留兜底）。玩法与 v1.1.7 相同。同签名覆盖安装，存档保留。"} -->
+<!--APK-UPDATE-MANIFEST {"versionCode": 20, "versionName": "1.1.9", "apkUrl": "https://muse.ai/files/1478441122025658/1521552793233045/d42suz0xqj4vokm9k9xp5lme/diqibingfang-v1.1.8.apk", "fallbackUrl": "https://muse.ai/s/shou-ji-duan-kong-bu-you-xi-xef6xsxaxhpojtg/bNVzvKTUfqwtklYN--UfdM7BThpg18tSwy39tLnh1Sk/assets/diqibingfang.apk", "notes": "第七病房 v1.1.9：封面去掉电脑版/源文件/图片补全包三个下载按钮，只留安卓版 APK。玩法不变。同签名覆盖安装，存档保留。"} -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
@@ -813,11 +813,8 @@
     <button class="ghostbtn" id="btnSettings">设置 · 操作指南</button>
     <button class="ghostbtn" id="btnBoard">夜班排行榜</button>
     <a class="ghostbtn" id="btnApk" href="https://github.com/gaogao8883/Ward7/releases/download/v1.1.7/diqibingfang-v1.1.7.apk" download="diqibingfang-v1.1.7.apk">安卓版 APK · 离线玩</a>
-    <a class="ghostbtn" id="btnWin" href="https://muse.ai/files/1478441122025658/2621107161716835/feis7veqqazn7anur8i2g6lf/Ward7-Windows-v1.1.8.zip" download="Ward7-Windows-v1.1.8.zip">电脑版 Windows · 点开即玩</a>
-    <a class="ghostbtn" id="btnSource" href="https://muse.ai/files/1478441122025658/1823334836176909/bfhghrhbsv7a6xmekq87b6s4/Ward7-Source-v1.1.8.zip" download="Ward7-Source-v1.1.8.zip">游戏源文件 · zip 下载</a>
-    <a class="ghostbtn" id="btnGhImg" href="https://muse.ai/files/1478441122025658/1340129644973006/ug1ozfjponx5uvlzx3urqjhl/Ward7-Images-for-GitHub.zip" download="Ward7-Images-for-GitHub.zip">GitHub 图片补全包 · 35 张图 zip</a>
-    <script>if(location.protocol==='file:'||(window.WardNative&&window.WardNative.platform==='windows')){document.getElementById('btnApk').style.display='none';document.getElementById('btnWin').style.display='none';document.getElementById('btnSource').style.display='none';document.getElementById('btnGhImg').style.display='none';}
-    ['btnApk','btnWin','btnSource','btnGhImg'].forEach(function(id){var a=document.getElementById(id);if(!a)return;a.addEventListener('click',function(){var t=a.textContent;a.textContent='正在下载…看浏览器下载栏';setTimeout(function(){a.textContent=t;},4000);});});</script>
+    <script>if(location.protocol==='file:'||(window.WardNative&&window.WardNative.platform==='windows')){document.getElementById('btnApk').style.display='none';}
+    ['btnApk'].forEach(function(id){var a=document.getElementById(id);if(!a)return;a.addEventListener('click',function(){var t=a.textContent;a.textContent='正在下载…看浏览器下载栏';setTimeout(function(){a.textContent=t;},4000);});});</script>
     <div class="controls">
       <span class="ctrlTouch"><b>横屏游玩</b> · <b>左摇杆</b>移动 · <b>右半屏滑动</b>转视角 · 右侧按钮交互/疾跑/蹲伏/手电/跳跃 · 被抓住手腕时<b>狂点中央「挣脱！」</b><br></span>
       <span class="ctrlDesk"><b>点击画面鼠标消失</b>，移动鼠标转视角 · <b>WASD</b>移动 · <b>E</b>交互（左键不交互）· <b>Shift</b>疾跑 · <b>空格</b>跳跃 · 被抓住手腕时<b>狂按 E 挣脱</b><br>
@@ -1053,7 +1050,7 @@ var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduc
    updates. Web build: no account backend is connected, so data lives
    in memory for the session and moves between devices with the
    export/import save code in the menu — never pretend it is cloud. */
-var APP_VERSION='1.1.8',APP_VERSION_CODE=19;
+var APP_VERSION='1.1.9',APP_VERSION_CODE=20;
 var NATIVE_PLATFORM=(typeof window!=='undefined'&&window.WardNative&&
   window.WardNative.platform==='windows')?'windows':
   ((typeof window!=='undefined'&&window.WardNative)?'android':'web');
@@ -10699,7 +10696,7 @@ $('btnCheckUpdate').addEventListener('click',function(){
       '电脑版 v'+APP_VERSION+'。新版发布后下载新的 Windows 压缩包，'+
       '解压覆盖即可，存档存在电脑用户目录里不会丢。':
       '网页版打开的就是当前发布版 v'+APP_VERSION+
-      '。安卓版在封面点「安卓版 APK」下载，电脑版点「电脑版 Windows」下载。';
+      '。安卓版在封面点「安卓版 APK」下载。';
   }
 });
 ['fbText','saveCode'].forEach(function(id){
