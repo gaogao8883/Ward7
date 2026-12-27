@@ -2,57 +2,21 @@
 
 手机/电脑 3D 恐怖游戏，HTML + Three.js 代码建模。废弃医院第一人称：病房层护士长追逐、药房密码与保险丝解密，B2 设备层合闸，B3 太平间旧址，后院守夜人追逐与大铁门三重锁。
 
-当前版本：v1.1.7
+当前版本：v1.1.8（安卓更新源已切 GitHub；最新 Release 为 v1.1.7）
 
 ## 仓库内容
 
 - `index.html`：游戏本体（HTML + JavaScript + Three.js，约 1.7 万行）
-- `assets/three.min.js`：Three.js 库
-- `assets/version.json`：版本与更新检查配置
+- `assets/`：剧情图、海报、鬼脸图、图标（35 张）+ `three.min.js`
+- `assets/version.json`：安卓更新清单（游戏优先查它的 raw 地址，`apkUrl` 指向 GitHub Release 的 APK）
 - `BUILD-APK.md`：安卓打包说明（签名钥匙与密码未随源文件发布）
 - `make-icon.py`：图标生成脚本
 
-## 图片素材说明
+## 安卓版与自动更新
 
-剧情图、海报、鬼脸图和图标等二进制图片（`assets/*.webp`、`assets/*.png`，共 35 个）未随本仓库发布，完整图片在源文件 zip（Ward7-Source-v1.1.7.zip）和 APK 安装包里。把 zip 里的 `assets/` 图片补到本仓库 `assets/` 目录后，本地即可完整运行；不补图片时 3D 游戏本体仍可打开，但封面与剧情过场图会缺失。
-
-缺失图片清单：
-
-- `assets/app-icon.png`
-- `assets/apple-touch-icon.png`
-- `assets/cut-b2record.webp`
-- `assets/cut-b3hall.webp`
-- `assets/cut-boiler.webp`
-- `assets/cut-cabin.webp`
-- `assets/cut-chase.webp`
-- `assets/cut-cold.webp`
-- `assets/cut-corpse.webp`
-- `assets/cut-count.webp`
-- `assets/cut-dawn.webp`
-- `assets/cut-dawn2.webp`
-- `assets/cut-doorface.webp`
-- `assets/cut-elevator.webp`
-- `assets/cut-furnace.webp`
-- `assets/cut-fuse.webp`
-- `assets/cut-gateback.webp`
-- `assets/cut-ghostface.webp`
-- `assets/cut-ghostface2.webp`
-- `assets/cut-graves.webp`
-- `assets/cut-guide.webp`
-- `assets/cut-nurse.webp`
-- `assets/cut-outside.webp`
-- `assets/cut-panel.webp`
-- `assets/cut-record.webp`
-- `assets/cut-roster.webp`
-- `assets/cut-specimen.webp`
-- `assets/cut-wake.webp`
-- `assets/cut-warden.webp`
-- `assets/cut-yard.webp`
-- `assets/favicon.png`
-- `assets/ghost-window-1.webp`
-- `assets/ghost-window-2.webp`
-- `assets/poster-land.webp`
-- `assets/poster.webp`
+- 下载：[Releases](https://github.com/gaogao8883/Ward7/releases) 里的 `diqibingfang-vX.Y.Z.apk`，覆盖安装存档保留（同签名）。
+- 游戏启动时检查更新：优先读 `https://raw.githubusercontent.com/gaogao8883/Ward7/main/assets/version.json`，旧地址兜底；发现新版弹窗自动下载安装。
+- 发新版：打包新 APK → 发 Release（tag `vX.Y.Z`，附件 APK）→ 把 `assets/version.json` 的 `versionCode`/`versionName`/`apkUrl` 改成新版并提交。v1.1.8 及以后装机即可自动收到。
 
 ## 本地运行
 

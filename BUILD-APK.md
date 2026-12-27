@@ -1,13 +1,40 @@
 # 第七病房 APK 打包说明
 
-- 当前版本：v1.1.7（versionCode 18），包名 `com.xiaogao.diqibingfang`，应用名「第七病房」
+- 当前版本：v1.1.8（versionCode 19），包名 `com.xiaogao.diqibingfang`，应用名「第七病房」
 - 成品：`assets/diqibingfang.apk`；更新清单：`assets/version.json`（与网页 `<head>` 里 `<!--APK-UPDATE-MANIFEST {...}-->` 注释内容一致）
-- 签名：`diqibingfang.keystore`（本目录，未对外发布），alias `diqibingfang`，store/key 密码均为 `（签名密码未随源文件发布）`（2026-12-27 找回并记录，勿再丢）。**以后所有版本必须用同一把钥匙签名，否则手机无法覆盖安装更新。**
+- 签名：`diqibingfang.keystore`（本目录，未对外发布），alias `diqibingfang`，store/key 密码未随源文件发布（本地记录，勿丢）。**以后所有版本必须用同一把钥匙签名，否则手机无法覆盖安装更新。**
 - 安卓壳源码在 `~/apkbuild/app/`（MainActivity 全屏横屏 WebView 加载打包的 index.html+assets，离线可玩；启动时检查更新），构建脚本 `/tmp/build-apk.sh`（逻辑见下，丢了按此重建）。
 
+## v1.1.8 变更（更新源切 GitHub）
+- 用户已建公开仓库 gaogao8883/Ward7 并发布 Release v1.1.7（附件 diqibingfang-v1.1.7.apk，长期有效）。更新源从 48 小时直链切到 GitHub，不再怕过期。
+- `assets/version.json` 已推到仓库，raw 地址 `https://raw.githubusercontent.com/gaogao8883/Ward7/main/assets/version.json`，内容 versionCode 18 / 1.1.7，`apkUrl`/`fallbackUrl` 指向 Release v1.1.7 的 APK。以后发新版：先发 Release，再把仓库 version.json 改到新版（versionCode/versionName/apkUrl）提交即可，装了 v1.1.8+ 的手机自动收到。
+- MainActivity 更新检查：优先查 GitHub raw version.json，旧的 muse.ai version.json 直链与分享页 `APK-UPDATE-MANIFEST` 注释保留兜底，三路取 versionCode 最大者。下载失败文案去掉「48 小时过期」，改提示到 GitHub Releases 手动下载。
+- 封面 APK 按钮改指 Release v1.1.7 链接（长期有效）；`APK-UPDATE-MANIFEST` 注释为 v1.1.8（apkUrl 为本次 APK 的 48 小时直链、fallback 分享副本），旧版靠它也能发现 v1.1.8。注意过渡期 version.json（1.1.7）与 manifest 注释（1.1.8）版本号不一致，是有意的：version.json 只指向已发布的 Release。
+- v1.1.8 需手动覆盖装一次（同签名，证书 SHA-256 `081b1214…de316` 实测一致，versionCode 19），之后自动更新走 GitHub。玩法与 v1.1.7 相同，无玩法改动。
+- 同步：电脑版 `Ward7-Windows-v1.1.8.zip`（resources.neu 重打包 game.html+config 版本 1.1.8，exe 不变）、源文件 `Ward7-Source-v1.1.8.zip`（40 文件，不含签名钥匙/密码）；文本改动（index.html、assets/version.json、README.md、BUILD-APK.md 脱敏版）已推 GitHub main。
+- 本版 APK 直链（48 小时，2026-12-29 20:21 北京时间前有效）：https://muse.ai/files/1478441122025658/1521552793233045/d42suz0xqj4vokm9k9xp5lme/diqibingfang-v1.1.8.apk
+- 未实测：真机从 v1.1.7 覆盖装 v1.1.8、GitHub raw 更新检查真机触发、Windows 双击（仅代码、签名与打包检查；raw 与 Release 链接已用 curl 验证 200/302）。
+
 ## v1.1.7 变更（不追逐不震动 · 再稍微恐怖一点）
-- 相机震动门控：只在怪物追逐、被抓挣脱或 jump scare 短脉冲时震动，非追逐去掉理智手抖/随机 sway/FOV 呼吸，探索画面稳；追逐越近抖得越明显。手机震动仍默认关。
-- 恐怖小幅加压：余光人影/幻觉/小惊吓/停电略加密，雾略浓、恐惧暗角略深、怪物眼睛更亮、心跳更早；难度与怪物速度感知不变。
+- 用户原话「画面太震动了，只要怪物不追逐的时候，不要震动，只有怪物追逐的时候才偏震动」「再稍微恐怖一点」。
+- 画面震动门控：相机只在怪物追逐（护士长/守夜人 state=chase）、被抓挣脱、或 jump scare 短脉冲（kickShake/大脚本冲击 ≥0.42，约 0.38 秒封顶）时震动；其余全部 shake 冲击在相机处关掉。非追逐去掉理智随机手抖、随机 sway、手电指向抖和 FOV 呼吸，头 bob/手电 bob 减半，电梯不再持续抖，过场抖动减轻。追逐新增距离缩放震动下限（越近越抖、疾跑略增），平滑正弦抖代替逐帧随机。手机震动仍默认关、已有图案不变，不新增震动点。
+- 恐怖小幅加压（难度/怪物速度/感知/抓取不变，不糊、无白点、无重复图、无配音）：余光人影间隔 11–20→9.5–17 秒、回声概率 0.58→0.64、停留略久、不透明度 0.8→0.87；幻觉间隔病房 9–16→8–14.5 秒；环境惊吓 6–11→5.5–10 秒；micro 小惊吓病房 6.5–10.5→6–9.5 秒、躲柜 13–22→12–20 秒；停电病房 22–38→20–34 秒；雾室内 0.089→0.093、后院 0.039→0.041；恐惧暗角 0.72→0.78；护士长/守夜人眼睛红光巡逻/追逐略亮；心跳理智阈值 68→72；游荡鬼魂间隔 13–22→11–19 秒；怪物近身手电闪烁略狠。
+- 打包：同签名（证书 SHA-256 `081b1214…de316` 实测一致）、versionCode 18；version.json 重新上传，MainActivity 的 UPDATE_JSON_URL 已指向新链；封面三按钮同步 v1.1.7。电脑版 `Ward7-Windows-v1.1.7.zip`（Ward7.exe 英文名、resedit 图标+版本 1.1.7），源文件 `Ward7-Source-v1.1.7.zip`（不含签名钥匙/密码）。
+- 本版 APK 直链（48 小时，2026-12-29 19:28 北京时间前有效）：https://muse.ai/files/1478441122025658/1227353559864251/12fkguj8wzedshnbg6fm1huk/diqibingfang-v1.1.7.apk
+- 电脑版 zip 直链（48 小时，2026-12-29 19:29 北京时间前有效）：https://muse.ai/files/1478441122025658/1190244876888474/iext7xdpgmq7kxgs6wg5snm2/Ward7-Windows-v1.1.7.zip
+- 未实测：真机追逐震感/探索稳定性、帧率、Windows 双击、完整通关（仅代码、语法与打包检查）。
+
+## v1.1.6 变更（全面查修）
+- 用户原话「检查一下游戏总体的内容，看看有没有bug，包括动画部分，开局页面，以及一些建模，怪物等内容。好好检查完修一下」。
+- 开局封面：下载按钮文字重叠/溢出修复（换行+缩短文案）；手机强制横屏提示移到右上不再遮难度按钮，音乐提示下移，卡片收窄。
+- 剧情动画：图片去重复——开局过场去掉与封面重复的海报镜（文案并入醒来镜）、B2 关门镜换电梯轿厢图（原低清鬼脸）、结局结算背景换黎明大厅图（原与结局过场重复）、结局新增黎明大厅尾声镜、去掉过场叠加的窗户鬼脸重复图；未用图片预加载清理。开局电话铃 SFX.phoneRing 不存在已改 SFX.ring；过场最后一镜点按必结束、队列回调不再静默丢弃。
+- 主线/互动：后院守夜日志/墓碑/值班表字面 \n 修复；B3 燃气阀已开再拧不误判顺序错（标签同步已通气）；密码锁支持电脑物理键盘数字/退格/回车/Esc；hold 信息提示不再吞掉普通 E 互动；躲柜子时搜索中高警觉怪物看见也会追（后院文案改「他」）；电池满电/没手电不浪费拾取（抽屉/地面/翻找全覆盖）。
+- 存档：关本机统计不再停周期自动存档；读档字段全面清洗（类型/范围/检查点坐标钳制/嵌套对象白名单）；读档视觉同步补焚尸炉火光、楼梯门、燃气阀姿态、院灯、铁门摇轮进度；导入存档码后继续当前局会明确提示不自动保存。
+- 怪物/挣脱：抓取判定移动后重算距离与视线；巡逻撞上先起追逐+短暂宽限不秒杀；死亡/回标题清理挣脱 UI。
+- 打包：同签名（证书 SHA-256 `081b1214…de316` 实测一致）、versionCode 17；version.json 重新上传，MainActivity UPDATE_JSON_URL 已指向新链；封面三按钮同步 v1.1.6。电脑版 Neutralino 壳重建（/tmp/wardapp，binaryName Ward7，resedit 图标+版本 1.1.6），zip 全英文名 `Ward7-Windows-v1.1.6.zip`。源文件 `Ward7-Source-v1.1.6.zip`（42 文件，不含签名钥匙/密码）。
+- 本版 APK 直链（48 小时，2026-12-29 18:59 北京时间前有效）：https://muse.ai/files/1478441122025658/1846450506475381/1dszkjapkfmxetqvipsn2wff/diqibingfang-v1.1.6.apk
+- 电脑版 zip 直链（48 小时，2026-12-29 19:10 北京时间前有效）：https://muse.ai/files/1478441122025658/1731451355277453/12u2k5sfnfx3xwby9p26d2ca/Ward7-Windows-v1.1.6.zip
+- 未实测：真机帧率/清晰度/按钮手感/横屏、指针锁定与 Alt/E 手感、音乐音效听感、Windows 双击、完整通关四层、建模近距离穿模（仅代码与截图检查）。
 
 ## v1.1.5 变更（总体全部再恐怖一点 · 不加震动）
 - 用户原话「总体全部再恐怖一点」+「不要加震动了」+「已有的减轻就行」。四层（病房/B2/B3/后院）全生效，不靠提速/变难吓人：怪物速度、感知、抓取半径、挣脱难度数值未动。
@@ -98,18 +125,18 @@
 - 更新检查改为两路都查、取 versionCode 较大者，旧的托管 version.json 不再遮挡分享页清单。
 - 本版 `apkUrl` 与 `fallbackUrl` 均为分享副本地址；分享链接同步后，旧版靠分享页清单发现新版（旧托管 version.json 链接过期前，旧版可能先读到旧清单，需手动下载覆盖安装一次）。
 
-## 更新检查（v1.0.1 修复）
+## 更新检查（v1.1.8 起 GitHub 为主）
 旧版查分享链接下 `assets/version.json`，实测 HTTP 403，更新永远触发不了。现改为双路，任一成功即可：
 1. 公网免登录的 `version.json`（Muse 内置存储 `remote-storage upload-file`，链接 48 小时过期）——APK 内 `UPDATE_JSON_URL`。
 2. 兜底：抓分享页 HTML，解析内嵌 `APK-UPDATE-MANIFEST` 注释——地址长期不变，存储链接过期后靠它发现新版。
 清单 `apkUrl` 是公网 APK 直链，下载失败自动试 `fallbackUrl`（分享副本）。发现 versionCode 更大 → 弹窗 → 下载 → 弹安装。
 
-⚠️ 内置存储链接 48 小时过期：过期后弹窗仍会出现（靠兜底清单），但 `apkUrl` 下载会失败，直到重新上传 APK 并更新清单+同步分享。**要长期省事，需把 version.json/APK 放到用户自己的长期公网托管（如连接 GitHub 公开仓库或 Google Drive 公开链接），再把 `UPDATE_JSON_URL` 改指那里。**
+✅ v1.1.8 起长期托管已接 GitHub 公开仓库 gaogao8883/Ward7：version.json 走 raw 地址、APK 走 Releases，均长期有效；旧 48 小时直链与分享页清单仅作兜底。v1.1.7 及更旧装机查不到 GitHub，需手动覆盖装 v1.1.8 一次。
 
 ## 发新版流程
 1. 游戏改完后，把新 `index.html` 和 `assets/*.webp`、`assets/three.min.js` 拷进 `~/apkbuild/app/assets/`（index.html 放根，图片放 `assets/assets/`）。
 2. `~/apkbuild/app/AndroidManifest.xml` 里 versionCode +1、versionName 改新版。
-3. 先构建一版 APK 上传（`remote-storage upload-file`）拿 `apkUrl`，写 `assets/version.json`（versionCode/versionName/apkUrl/fallbackUrl/notes）并上传拿 `version.json` 链接，把链接填进 MainActivity 的 `UPDATE_JSON_URL` 后重新构建最终 APK，再上传最终 APK 拿下载链接。
-4. `index.html` 的 `APK-UPDATE-MANIFEST` 注释与封面下载按钮 href 改成最终 APK 链接、版本号同步；最终 APK 覆盖 `assets/diqibingfang.apk`。
-5. 同步分享链接——已装 APK 靠分享页清单发现新版，没同步就看不到。
+3. 构建 APK（同签名），在 GitHub 发 Release（tag `vX.Y.Z`，附件 `diqibingfang-vX.Y.Z.apk`）。
+4. 把仓库 `assets/version.json` 改到新版（versionCode/versionName，`apkUrl`/`fallbackUrl` 指向新 Release 的 APK，notes 写更新说明）并推 main——v1.1.8+ 装机下次打开即自动发现。MainActivity 的更新地址不用再改。
+5. `index.html` 的 `APK-UPDATE-MANIFEST` 注释、封面下载按钮、版本号同步新版；最终 APK 覆盖 `assets/diqibingfang.apk`；同步分享链接（旧版靠分享页清单兜底发现新版）。
 构建：aapt2 compile/link、javac（-encoding UTF-8 --release 8 -cp android.jar）、d8、zipalign、apksigner（同一 keystore）；工具在 `~/apkbuild/sdk/build-tools/34.0.0`，JDK 在 `~/apkbuild/jdk`。
